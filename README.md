@@ -1,4 +1,36 @@
-# Coding challenge · Spring Boot and React
+# Submission Outcomes
+
+Bo has four successful submissions. Ari has three. Who completed more tasks? A team lead can answer that question only if retries and repeated titles are distinguishable.
+
+Run this read-only comparison on Node.js 20 or later. No server, package installation or submitted code is needed.
+
+```sh
+node app/review.cjs
+node app/check-scores.cjs
+node --test app/outcomes.test.cjs app/review.test.cjs
+```
+
+| Player | Successes | Distinct tasks | What the evidence supports |
+| --- | ---: | ---: | --- |
+| Bo | 4 | 2 | Two successes repeated earlier task IDs. |
+| Ari | 3 | 3 | All three IDs differ. Ari leads or ties. |
+| Kai | 3 | 1–3 | IDs are missing. Kai could tie Ari. |
+
+Try changing the [sample data](app/examples.json) and running `node app/review.cjs app/examples.json`. The [comparison](app/src/components/outcomeReview.js) uses the React scoreboard’s validation and preserves its server ordering. With no identifiers, even different titles could reflect one renamed task. Ranking bounds apply to the displayed rows only. They assume stable IDs where supplied.
+
+## Does a recovered booking count twice?
+
+The [Timbre](https://github.com/SimplyHarbans/timbre-studio) pilot records a recovered receipt, a replayed retry and a booked event. They all refer to the same reservation. Run this from the parent directory of both repositories with Python 3.11+ and Node.js 20+.
+
+```sh
+python3 -B timbre-studio/pilot.py | node submission-outcomes/app/review.cjs -
+```
+
+The default synthetic report shows `activity: 3` and `distinctBookings: 1`. To try an existing export, run `node app/review.cjs report.json` from this repository. Only the three named activity types count. Each must match a booking ID and request ID in the export. Each booking needs exactly one booked event. A lost reply needs a later receipt for the same request. An unmatched event, duplicate booking, repeated request or outstanding reply leaves the total unknown. Empty evidence also returns no total.
+
+Exit 0 means a nonempty score comparison completed or the reported booking identities agreed. Exit 1 flags missing results or a booking review. Exit 2 flags an invalid file or response format. Use trusted local JSON exports with unique field names. This check cannot establish approval, verify a command ID, or detect a booking missing from both sources. See the [acceptance checks](https://github.com/SimplyHarbans/timbre-acceptance) and [invoice review](https://github.com/SimplyHarbans/timbre-invoice-review) for independent checks.
+
+## Original Spring Boot and React scoreboard
 
 A full-stack exercise in linking programming tasks, submissions and a leaderboard. The original project combines a Java 11 / Spring Boot 2.4 API, H2 and a React 17 client. The scoreboard is the simplest feature to explore independently.
 
