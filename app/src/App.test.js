@@ -29,3 +29,16 @@ test('a malformed response shows a recoverable error', async () => {
     render(<ScoreComponent/>);
     expect(await screen.findByRole('alert')).toBeInTheDocument();
 });
+
+test('shows ties and distinguishes repeated titles from tasks with known IDs', async () => {
+    ScoreService.getScores.mockResolvedValueOnce({data: [
+        {userName: 'Bo', successCount: 2, tasks: ['Pairs', 'Pairs']},
+        {userName: 'Ari', successCount: 2, tasks: ['Pairs', 'Pairs'], taskIds: ['p1', 'p2']}
+    ]});
+    render(<ScoreComponent/>);
+    expect(await screen.findByText('IDs unavailable')).toBeInTheDocument();
+    expect(screen.getAllByText('2 (tied)')).toHaveLength(2);
+    expect(screen.getAllByText('1 distinct · 1 repeated')).toHaveLength(2);
+    expect(screen.getByText('2 distinct · 0 repeated')).toBeInTheDocument();
+    expect(screen.getAllByRole('rowheader').map(cell => cell.textContent)).toEqual(['Bo', 'Ari']);
+});

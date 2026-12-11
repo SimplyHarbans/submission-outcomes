@@ -12,13 +12,27 @@ A full-stack exercise in linking programming tasks, submissions and a leaderboar
 [{"userName":"Ari","successCount":2,"tasks":["Pairs","Paths"]}]
 ```
 
+## Would two successes count as two completed tasks?
+
+The leaderboard still ranks by successful submissions. Its [read-only comparison](app/src/components/readScores.js) also counts exact title repeats and shows which displayed players share a score. If the service returns `["Paths","Paths"]`, one title appears twice. A retry and two different tasks with the same title look identical.
+
+The original endpoint supplies no stable task IDs, so the UI shows **IDs unavailable** for distinct completions. Try the optional export format in the offline checks to see how the result changes.
+
+| Optional task IDs in submission order | Distinct completed tasks | Repeat successes |
+| --- | ---: | ---: |
+| `["p1","p1"]` | 1 | 1 |
+| `["p1","p2"]` | 2 | 0 |
+
+Each displayed player is evaluated independently. The top-three response cannot establish the number of ties outside its window, the total number of attempts or the rate of success.
+
 ## Verify the scoreboard
 
 ```sh
 node app/check-scores.cjs
+node --test app/outcomes.test.cjs
 ```
 
-This dependency-free check covers the response shape and inconsistent values. See the [client instructions](app/README.md) for the mocked component tests. The Maven project uses `mvn test` for its backend tests.
+Use Node 20+ for these dependency-free checks. They cover the response shape, inconsistent values, missing IDs, ties and distinct outcomes. See the [client instructions](app/README.md) for the mocked component tests. The Maven project uses `mvn test` for its backend tests.
 
 ## Scope
 
