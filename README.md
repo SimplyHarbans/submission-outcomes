@@ -18,6 +18,16 @@ node --test app/outcomes.test.cjs app/review.test.cjs
 
 Try changing the [sample data](app/examples.json) and running `node app/review.cjs app/examples.json`. The [comparison](app/src/components/outcomeReview.js) uses the React scoreboard’s validation and preserves its server ordering. With no identifiers, even different titles could reflect one renamed task. Ranking bounds apply to the displayed rows only. They assume stable IDs where supplied.
 
+## Review a Timbre retry in Kotlin
+
+The [standalone Kotlin reviewer](kotlin-review/README.md) compares the activity trail with the original reservation and flags mismatched approvals, commands, receipts and totals. It includes a synthetic shift so you can try the review without running a server.
+
+```sh
+cd kotlin-review
+mvn verify
+java -jar target/shift-review-1.0.0.jar examples/retried-shift.json
+```
+
 ## Does a recovered booking count twice?
 
 The [Timbre](https://github.com/SimplyHarbans/timbre-studio) pilot records a recovered receipt, a replayed retry and a booked event. They all refer to the same reservation. Run this from the parent directory of both repositories with Python 3.11+ and Node.js 20+.
