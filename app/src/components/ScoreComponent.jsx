@@ -1,49 +1,48 @@
-import React from 'react';
-import ScoreService from "../services/ScoreService";
+import React, {useEffect, useState} from 'react';
+import ScoreService from '../services/ScoreService';
+import {readScores} from './readScores';
 
-class ScoreComponent extends React.Component {
+export default function ScoreComponent() {
+    const [attempt, setAttempt] = useState(0);
+    const [scores, setScores] = useState(null);
+    const [failed, setFailed] = useState(false);
 
-    constructor(props) {
-        super(props);
-        this.state = {
-            scores: []
-        }
-    }
+    useEffect(() => {
+        let active = true;
+        setFailed(false);
+        ScoreService.getScores()
+            .then(response => readScores(response.data))
+            .then(rows => { if (active) setScores(rows); })
+            .catch(() => { if (active) setFailed(true); });
+        return () => { active = false; };
+    }, [attempt]);
 
-    componentDidMount() {
-        ScoreService.getScores().then((response) => {
-            this.setState({scores: response.data})
-        });
-    }
-
-    render() {
-        return (
-            <div>
-                <h3 className="text-center"> Top 3 Players</h3>
-                <table className="table table-striped">
-                    <thead>
-                    <tr>
-                        <td>Name</td>
-                        <td>Success Solutions</td>
-                        <td>Tasks</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {
-                        this.state.scores.map(
-                            score =>
-                                <tr key={score.userName}>
-                                    <td> {score.userName}</td>
-                                    <td> {score.successCount}</td>
-                                    <td> {score.tasks}</td>
-                                </tr>
-                        )
-                    }
-                    </tbody>
-                </table>
-            </div>
-        )
-    }
+    return (
+        <section aria-labelledby="leaders" className="mt-5">
+            <h1 id="leaders" className="h3">Top three players</h1>
+            {failed ? <div className="alert alert-warning" role="alert">
+                Scores are unavailable.{' '}
+                <button type="button" className="btn btn-outline-dark btn-sm"
+                    onClick={() => setAttempt(n => n + 1)}>Try again</button>
+            </div> : !scores ? <p role="status">Loading scores…</p>
+                : scores.length === 0 ? <p role="status">No successful submissions yet.</p>
+                : <div className="table-responsive">
+                    <table className="table table-striped">
+                        <caption>Successful submissions in server ranking order</caption>
+                        <thead><tr>
+                            <th scope="col">Player</th>
+                            <th scope="col">Successful submissions</th>
+                            <th scope="col">Tasks</th>
+                        </tr></thead>
+                        <tbody>{scores.map((score, i) => (
+                            <tr key={i}>
+                                <th scope="row">{score.userName}</th>
+                                <td>{score.successCount}</td>
+                                <td>{score.tasks.join(', ') || '—'}</td>
+                            </tr>
+                        ))}</tbody>
+                    </table>
+                </div>}
+        </section>
+    );
 }
-
-export default ScoreComponent

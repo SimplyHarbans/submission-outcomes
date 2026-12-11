@@ -1,18 +1,25 @@
-# Getting Started
-Step 1: Bootstrapping Spring Boot REST API with Spring Initializr
-Spring Initializr http://start.spring.io/ is great tool to bootstrap your Spring Boot projects.
+# Coding challenge · Spring Boot and React
 
-Step 2 - Bootstrapping React Frontend with Create React App 
-npx create-react-app app
+A full-stack exercise in linking programming tasks, submissions and a leaderboard. The original project combines a Java 11 / Spring Boot 2.4 API, H2 and a React 17 client. The scoreboard is the simplest feature to explore independently.
 
-Step 3 - Install bootstrap 
-npm install bootstrap --save
+## Inspect a complete feature
 
-Step 4 - Install axios 
-npm install axios 
+1. The [score repository](src/main/java/com/cognizant/code/competition/repository/ScoreRepository.java) selects the leading users by successful submissions.
+2. The [service](src/main/java/com/cognizant/code/competition/service/impl/ScoreServiceImpl.java) associates each player with their task names.
+3. The [React client](app/src/components/ScoreComponent.jsx) requests `GET /score/topScoreDetails` and presents a ranked table. It distinguishes empty results from a failed request and offers a retry.
 
-Step 5 - Resolve CORS policy issue 
-add @CrossOrigin(origins = "http://localhost:3000") to Rest Controllers
+```json
+[{"userName":"Ari","successCount":2,"tasks":["Pairs","Paths"]}]
+```
 
-Step 6 - Configure and bootstrap in memory h2 database
+## Verify the scoreboard
 
+```sh
+node app/check-scores.cjs
+```
+
+This dependency-free check covers the response shape and inconsistent values. See the [client instructions](app/README.md) for the mocked component tests. The Maven project uses `mvn test` for its backend tests.
+
+## Scope
+
+The service counts successful submissions. Repeated solutions can count more than once, and tied rankings have no explicit tie-break. A competition owner would need to choose the scoring policy before changing the query. This is a historical local exercise. Keep the submission service offline and use only trusted examples. The scoreboard checks require no submission execution.
