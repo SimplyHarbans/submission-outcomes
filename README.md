@@ -1,18 +1,18 @@
-# Submission Outcomes
+# Submission outcomes · Kotlin and Java
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+<a id="count-reservations-instead-of-successful-retries"></a>
 
-**Outcome verification · Kotlin**
+## How many bookings did a successful retry create?
 
-I check whether repeated commands produced one reservation by tracing approval, command identity and receipts. Counting successful responses can hide duplicate business effects.
+I follow the command, approval and receipt through a retried operation. A second successful response can refer to the original reservation. Counting responses would overstate the business result.
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+[Run the Kotlin reviewer](kotlin-review/) · [Inspect the retried shift](kotlin-review/examples/retried-shift.json) · [Explore idempotency](https://simplyharbans.github.io/field-guide/#BE12)
 
-## Count reservations instead of successful retries
+The Kotlin reviewer uses its own shift schema. The earlier Node analysis asks the same question of task submissions. The full Studio export has a separate Python verifier.
 
-Run `mvn verify` inside [kotlin-review](kotlin-review/). Trace the command, approval and returned receipt in [the retried shift](kotlin-review/examples/retried-shift.json). Replay must leave one distinct reservation.
+[Recover a lost reply](https://simplyharbans.github.io/workspace/#/demo) · [Check a complete case](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review)
 
-The [Python pilot](https://github.com/SimplyHarbans/timbre-studio) supplies the separate Node reporting example. The Kotlin study uses its own shift format.
+Run `mvn verify` inside `kotlin-review/` and check that the retried shift contains a single distinct reservation.
 
 ## Original submission analysis
 
@@ -95,3 +95,7 @@ Use Node 20+ for these dependency-free checks. They cover the response shape, in
 ## Scope
 
 The service counts successful submissions. Repeated solutions can count more than once, and tied rankings have no explicit tie-break. A competition owner would need to choose the scoring policy before changing the query. This is a historical local exercise. Keep the submission service offline and use only trusted examples. The scoreboard checks require no submission execution.
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
