@@ -1,5 +1,17 @@
 # Submission Outcomes
 
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Outcome verification · Kotlin**
+
+## Count reservations instead of successful retries
+
+Run `mvn verify` inside [kotlin-review](kotlin-review/). Trace the command, approval and returned receipt in [the retried shift](kotlin-review/examples/retried-shift.json). Replay must leave one distinct reservation.
+
+The [Python pilot](https://github.com/SimplyHarbans/timbre-studio) supplies the separate Node reporting example. The Kotlin study uses its own shift format.
+
+## Original submission analysis
+
 Bo has four successful submissions. Ari has three. Who completed more tasks? A team lead can answer that question only if retries and repeated titles are distinguishable.
 
 Run this read-only comparison on Node.js 20 or later. No server, package installation or submitted code is needed.
