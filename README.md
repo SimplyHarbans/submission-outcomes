@@ -1,5 +1,7 @@
 # Submission outcomes · Kotlin and Java
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Two events can describe the same item](https://simplyharbans.github.io/blog/missing-wheel/)
+
 <a id="count-reservations-instead-of-successful-retries"></a>
 
 ## How many bookings did a successful retry create?
