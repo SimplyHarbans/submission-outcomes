@@ -8,13 +8,11 @@
 
 I follow the command, approval and receipt through a retried operation. A second successful response can refer to the original reservation. Counting responses would overstate the business result.
 
-[Run the Kotlin reviewer](kotlin-review/) · [Inspect the retried shift](kotlin-review/examples/retried-shift.json) · [Explore idempotency](https://simplyharbans.github.io/field-guide/#BE12)
+[Read the Kotlin reviewer](kotlin-review/src/main/kotlin/timbre/ShiftReview.kt) · [Inspect the retried shift](kotlin-review/examples/retried-shift.json) · [Explore idempotency](https://simplyharbans.github.io/field-guide/#BE12)
 
-The Kotlin reviewer uses its own shift schema. The earlier Node analysis asks the same question of task submissions. The full Studio export has a separate Python verifier.
+The Kotlin reviewer reads a complete `timbre.pilot.v1` shift from the [Python pilot](https://github.com/SimplyHarbans/timbre-studio). The guided Studio demo exports one workspace case. Use the [Python case verifier](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review) for that file. The Node comparison below applies the same counting question to task submissions.
 
-[Recover a lost reply](https://simplyharbans.github.io/workspace/#/demo) · [Check a complete case](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review)
-
-Run `mvn verify` inside `kotlin-review/` and check that the retried shift contains a single distinct reservation.
+[Recover a lost reply](https://simplyharbans.github.io/workspace/#/demo) · [Run the Kotlin example](#review-a-timbre-retry-in-kotlin)
 
 ## Original submission analysis
 
@@ -38,7 +36,7 @@ Try changing the [sample data](app/examples.json) and running `node app/review.c
 
 ## Review a Timbre retry in Kotlin
 
-The [standalone Kotlin reviewer](kotlin-review/README.md) compares the activity trail with the original reservation and flags mismatched approvals, commands, receipts and totals. It includes a synthetic shift so you can try the review without running a server.
+The [standalone Kotlin reviewer](kotlin-review/README.md) compares the activity trail with the original reservation and flags mismatched approvals, commands, receipts and totals. Use JDK 17+ and Maven 3.9+ from this repository root. The included synthetic shift should report three activity events and one distinct Cedar booking.
 
 ```sh
 cd kotlin-review
